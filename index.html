@@ -55,9 +55,8 @@ h1{font-family:var(--display);font-size:1.6rem;margin:0 0 2px;letter-spacing:-.0
 .more{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.95rem}
 .more b{color:var(--a);font-weight:700}
 mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px;font-weight:700}
-.topband{background:var(--card);border-bottom:1px solid var(--line)}
-.wrap.tl{padding-block:14px}
-.links{margin:0}
+.links{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.chip.lkchip{background:var(--mark);color:#111813}
 .links h2{font-family:var(--display);font-size:1.05rem;margin:0 0 8px}
 .lk{display:flex;flex-wrap:wrap;gap:8px}
 .lk a{font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:10px;background:var(--card);border:2px solid var(--accent);color:var(--accent);text-decoration:none}
@@ -69,9 +68,6 @@ mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px
 </head>
 <body>
 
-<div class="topband"><div class="wrap tl">
-  <section class="links" aria-label="자주 쓰는 링크"><h2>🔗 자주 쓰는 링크</h2><div class="lk" id="links"></div></section>
-</div></div>
 <header><div class="hin">
     <h1>3분 스레드 Q&amp;A 검색</h1>
     <p class="sub">궁금한 걸 단어나 문장으로 넣으면 비슷한 질문과 답이 관련 높은 순으로 나와요.</p>
@@ -82,6 +78,7 @@ mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px
     <div class="chips" id="chips"></div>
   </div></header>
 <div class="wrap">
+  <section class="links" id="linkbox" hidden aria-label="자주 쓰는 링크"><h2>🔗 자주 쓰는 링크</h2><div class="lk" id="links"></div></section>
   <div id="count"></div>
   <div class="list" id="list"></div>
   <p class="foot">강사님·조교 답변을 모은 거예요. 내 상황과 다르면 Q&amp;A 시트나 조교에게 물어봐 주세요.</p>
@@ -181,7 +178,7 @@ document.addEventListener("click", e => {
       try { document.execCommand("copy"); ok(); } catch(_) {} t.remove();
     });
   }
-  const c = e.target.closest(".chip");
+  const c = e.target.closest(".chip[data-w]");
   if (c){ $("#q").value = c.dataset.w; render(); }
 });
 // 링크는 항상 새 창으로 (사장님 12-02). 앱 연결(intent)은 같은 창을 바꿔버려서 뺌
@@ -196,7 +193,8 @@ $("#links").addEventListener("click", e => {
   e.preventDefault();
   location.href = outUrl(a.dataset.u);
 });
-$("#chips").innerHTML = CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("");
+$("#chips").innerHTML = `<button class="chip lkchip" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크</button>` + CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("");
+$("#lkbtn").addEventListener("click", () => { const b = $("#linkbox"); b.hidden = !b.hidden; $("#lkbtn").setAttribute("aria-expanded", String(!b.hidden)); if (!b.hidden) b.scrollIntoView({block: "nearest"}); });
 $("#q").addEventListener("input", render);
 $("#clear").addEventListener("click", () => { $("#q").value = ""; render(); $("#q").focus(); });
 render();
