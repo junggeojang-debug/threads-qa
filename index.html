@@ -64,6 +64,10 @@ h1{font-family:var(--display);font-size:1.6rem;margin:0 0 2px;letter-spacing:-.0
 mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px;font-weight:700}
 .links{margin-top:12px}
 header.open{position:static}
+a.lkbtn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+body.curonly header{position:static}
+body.curonly .sub, body.curonly .box, body.curonly .chips, body.curonly .btnrow, body.curonly .wrap{display:none}
+body.curonly h1::after{content:" · 커리큘럼·시간표"}
 .cur{margin-top:12px;background:#fff;color:#111813;border-radius:12px;padding:12px 14px}
 .curm{margin-top:16px!important;color:var(--a)!important}
 .curtime{margin:0 0 8px;font-weight:700;font-size:.9rem;color:var(--head)}
@@ -87,7 +91,7 @@ header.open{position:static}
 <body>
 
 <header><div class="hin">
-    <div class="titlerow"><h1>3분 스레드 Q&amp;A 검색</h1><div class="btnrow"><button class="lkbtn" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크 ▾</button><button class="lkbtn" type="button" id="curbtn" aria-expanded="false">📚 커리큘럼·시간표 ▾</button></div></div>
+    <div class="titlerow"><h1>3분 스레드 Q&amp;A 검색</h1><div class="btnrow"><button class="lkbtn" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크 ▾</button><a class="lkbtn" id="curbtn" href="curriculum.html" target="_blank" rel="noopener">📚 커리큘럼·시간표 ↗</a></div></div>
     <section class="links" id="linkbox" hidden aria-label="자주 쓰는 링크"><div class="lk" id="links"></div></section>
     <section class="cur" id="curbox" hidden aria-label="커리큘럼·시간표"><p class="curtime">🟢 정규 강의 (일반반·마스터반 모두) · 매주 목요일 오후 7시 줌 라이브, 공휴일 주는 수요일</p><ol class="curlist" id="curlist"></ol><p class="curtime curm">🟠 마스터반만 · 피드백 특강 9회 + 추가 특강 5회 + 강사 초청 특강 + 브랜딩 특강</p><ol class="curlist" id="curmaster"></ol></section>
     <p class="sub">궁금한 걸 단어나 문장으로 넣으면 비슷한 질문과 답이 관련 높은 순으로 나와요.</p>
@@ -271,7 +275,7 @@ $("#links").addEventListener("click", e => {
 $("#chips").innerHTML = CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("");
 renderCur(); renderMaster();
 // 버튼 두 개는 하나만 열리게 (사장님 12-02: 링크 누르면 커리큘럼은 닫혀야 함)
-const PANELS = {lkbtn: ["linkbox", "🔗 자주 쓰는 링크"], curbtn: ["curbox", "📚 커리큘럼·시간표"]};
+const PANELS = {lkbtn: ["linkbox", "🔗 자주 쓰는 링크"]};
 function togglePanel(id){
   const opening = $("#" + PANELS[id][0]).hidden;
   for (const [b, [box, label]] of Object.entries(PANELS)) {
@@ -283,7 +287,12 @@ function togglePanel(id){
   document.querySelector("header").classList.toggle("open", opening);
 }
 $("#lkbtn").addEventListener("click", () => togglePanel("lkbtn"));
-$("#curbtn").addEventListener("click", () => togglePanel("curbtn"));
+// 커리큘럼은 새 창(curriculum.html = 같은 파일, 커리큘럼만 보이게)
+if (/curriculum\.html$/.test(location.pathname || "")) {
+  document.body.classList.add("curonly");
+  $("#curbox").hidden = false;
+  document.title = "3분 스레드 3기 커리큘럼·시간표";
+}
 $("#q").addEventListener("input", render);
 $("#clear").addEventListener("click", () => { $("#q").value = ""; render(); $("#q").focus(); });
 render();
