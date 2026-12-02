@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>3분 스레드 Q&amp;A 검색</title>
+<title>3분 스레드 Q&amp;A 검색 (조교용)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gothic+A1:wght@800&display=swap">
 <style>
 /* 레이아웃: 진한 초록 머리띠(검색창) + 아래 하얀 Q/A 카드. 멀리서도 또렷하게 */
@@ -48,7 +49,7 @@ h1{font-family:var(--display);font-size:1.6rem;margin:0 0 2px;letter-spacing:-.0
 .list{display:flex;flex-direction:column;gap:12px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.tag{font-size:.78rem;font-weight:700;color:var(--accent);background:var(--chip);padding:3px 9px;border-radius:6px}
+.tag{white-space:nowrap;font-size:.78rem;font-weight:700;color:var(--accent);background:var(--chip);padding:3px 9px;border-radius:6px}
 .copy{font:inherit;font-size:.88rem;font-weight:700;padding:6px 12px;border-radius:9px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;white-space:nowrap}
 .copy:hover,.copy:focus-visible{filter:brightness(1.1);outline:2px solid var(--mark)}
 .copy.done{background:var(--mark);color:#111813}
@@ -148,13 +149,12 @@ body.curonly .hin{max-width:1100px}
 .lk a:hover,.lk a:focus-visible{background:var(--mark);color:#111813;outline:none}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 .foot{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
-</style>
-<style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+</style><style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 
 <header><div class="hin">
-    <div class="titlerow"><h1>3분 스레드 Q&amp;A 검색</h1><div class="btnrow"><button class="lkbtn" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크 ▾</button><a class="lkbtn" id="curbtn" href="curriculum.html" target="_blank" rel="noopener">📅 커리큘럼·캘린더 ↗</a></div></div>
+    <div class="titlerow"><h1>3분 스레드 Q&amp;A 검색 · 조교용</h1><div class="btnrow"><button class="lkbtn" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크 ▾</button><a class="lkbtn" id="curbtn" href="curriculum.html" target="_blank" rel="noopener">📅 커리큘럼·캘린더 ↗</a></div></div>
     <section class="links" id="linkbox" hidden aria-label="자주 쓰는 링크"><div class="lk" id="links"></div></section>
     <section class="cal" id="calbox" hidden aria-label="캘린더"></section>
     <section class="cur" id="curbox" hidden aria-label="커리큘럼·시간표"><p class="curtime">🟢 정규 강의 (일반반·마스터반 모두) · 매주 목요일 오후 7시 줌 라이브, 공휴일 주는 수요일</p><ol class="curlist" id="curlist"></ol><p class="curtime curm">🟠 마스터반만 · 피드백 특강 9회 + 추가 특강 5회 + 강사 초청 특강 + 브랜딩 특강</p><ol class="curlist" id="curmaster"></ol></section>
