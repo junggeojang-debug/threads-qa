@@ -7,54 +7,62 @@
 <title>3분 스레드 Q&amp;A 검색</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gothic+A1:wght@800&display=swap">
 <style>
-/* 레이아웃: 위에 고정 검색창, 아래 답변 카드 목록 한 줄 */
+/* 레이아웃: 진한 초록 머리띠(검색창) + 아래 하얀 Q/A 카드. 멀리서도 또렷하게 */
 :root{
-  --bg:#f6f7f4; --card:#ffffff; --fg:#1d2420; --muted:#667067; --line:#dfe3dc;
-  --accent:#1f7a55; --accent-soft:#e3f1ea; --mark:#ffe58a; --mark-fg:#1d2420;
+  --bg:#eef2ef; --card:#ffffff; --fg:#111813; --muted:#4f5a52; --line:#cfd8d1;
+  --accent:#0f8a5f; --accent-ink:#ffffff; --head:#0b5d40; --q:#0f8a5f; --a:#e8590c;
+  --a-soft:#fff4ec; --mark:#ffd43b; --mark-fg:#111813; --chip:#e6f4ee;
   --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --display:"Gothic A1","Noto Sans KR","Malgun Gothic",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121614; --card:#1b201d; --fg:#e7ece8; --muted:#9aa59d; --line:#2c332f;
-  --accent:#5cc79a; --accent-soft:#1f3329; --mark:#6b5a12; --mark-fg:#fff6cf; color-scheme:dark}}
+  --bg:#0f1311; --card:#1a201c; --fg:#f1f5f2; --muted:#a9b5ac; --line:#2e3631;
+  --accent:#34c08a; --accent-ink:#06140d; --head:#0b4a33; --q:#4fd69f; --a:#ff8c42;
+  --a-soft:#2a1d14; --mark:#ffd43b; --mark-fg:#111813; --chip:#173126; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#121614; --card:#1b201d; --fg:#e7ece8; --muted:#9aa59d; --line:#2c332f;
-  --accent:#5cc79a; --accent-soft:#1f3329; --mark:#6b5a12; --mark-fg:#fff6cf; color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65}
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:20px 12px;border-bottom:1px solid var(--line)}
-h1{font-family:var(--display);font-size:1.45rem;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
-.sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+  --bg:#0f1311; --card:#1a201c; --fg:#f1f5f2; --muted:#a9b5ac; --line:#2e3631;
+  --accent:#34c08a; --accent-ink:#06140d; --head:#0b4a33; --q:#4fd69f; --a:#ff8c42;
+  --a-soft:#2a1d14; --mark:#ffd43b; --mark-fg:#111813; --chip:#173126; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--head)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--head);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.hin,.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hin{padding-block:18px 14px}
+.wrap{padding-block:0 48px}
+h1{font-family:var(--display);font-size:1.6rem;margin:0 0 2px;letter-spacing:-.01em;text-wrap:balance;color:#fff}
+.sub{color:#d7efe4;font-size:.92rem;margin:0 0 12px}
 .box{display:flex;gap:8px}
-#q{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
-#q:focus{outline:none;border-color:var(--accent)}
-#clear{font:inherit;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{font:inherit;font-size:.85rem;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
-.chip:hover,.chip:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
-#count{color:var(--muted);font-size:.88rem;margin:14px 0 8px}
-.list{display:flex;flex-direction:column;gap:10px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.tag{font-size:.75rem;letter-spacing:.03em;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px}
-.copy{font:inherit;font-size:.82rem;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
-.copy:hover,.copy:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
-.copy.done{color:var(--accent);border-color:var(--accent)}
-.q{font-weight:700;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
-.a{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.more{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.93rem}
-.more b{color:var(--muted);font-weight:500}
-mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 1px}
+#q{flex:1;min-width:0;font:inherit;font-size:1.1rem;font-weight:500;padding:13px 16px;border:3px solid transparent;border-radius:12px;background:#fff;color:#111813}
+#q:focus{outline:none;border-color:var(--mark)}
+#clear{font:inherit;font-weight:700;padding:0 16px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{font:inherit;font-size:.9rem;font-weight:700;padding:5px 13px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.chip:hover,.chip:focus-visible{background:var(--mark);color:#111813;outline:none}
+#count{color:var(--fg);font-weight:700;font-size:.98rem;margin:16px 0 10px}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.tag{font-size:.78rem;font-weight:700;color:var(--accent);background:var(--chip);padding:3px 9px;border-radius:6px}
+.copy{font:inherit;font-size:.88rem;font-weight:700;padding:6px 12px;border-radius:9px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;white-space:nowrap}
+.copy:hover,.copy:focus-visible{filter:brightness(1.1);outline:2px solid var(--mark)}
+.copy.done{background:var(--mark);color:#111813}
+.q,.a{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.q{font-weight:700;font-size:1.08rem;margin-bottom:10px}
+.a{background:var(--a-soft);border-radius:10px;padding:12px 14px}
+.q>span,.a>span{min-width:0}
+.badge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;font-family:var(--display);font-size:.95rem;color:#fff;white-space:normal}
+.q .badge{background:var(--q)} .a .badge{background:var(--a)}
+.more{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.95rem}
+.more b{color:var(--a);font-weight:700}
+mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px;font-weight:700}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
-@media (prefers-reduced-motion:no-preference){.item{transition:border-color .15s}}
+.foot{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
 </style>
 <style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 
-<div class="wrap">
-  <header>
+<header><div class="hin">
     <h1>3분 스레드 Q&amp;A 검색</h1>
     <p class="sub">궁금한 걸 단어나 문장으로 넣으면 비슷한 질문과 답이 관련 높은 순으로 나와요.</p>
     <div class="box">
@@ -62,9 +70,11 @@ mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 1px
       <button id="clear" type="button">지우기</button>
     </div>
     <div class="chips" id="chips"></div>
-  </header>
+  </div></header>
+<div class="wrap">
   <div id="count"></div>
   <div class="list" id="list"></div>
+  <p class="foot">강사님·조교 답변을 모은 거예요. 내 상황과 다르면 Q&amp;A 시트나 조교에게 물어봐 주세요.</p>
 </div>
 
 <script>
@@ -144,8 +154,8 @@ function render(){
     <article class="item">
       <div class="top"><span class="tag">${esc(d.t)}</span>
         <button class="copy" type="button" data-i="${DATA.indexOf(d)}">답변 복사</button></div>
-      <p class="q">Q. ${hl(d.q, terms)}</p>
-      <p class="a">${hl(d.a, terms)}</p>
+      <p class="q"><b class="badge">Q</b><span>${hl(d.q, terms)}</span></p>
+      <p class="a"><b class="badge">A</b><span>${hl(d.a, terms)}</span></p>
       ${d.fq || d.fa ? `<div class="more">${d.fq ? `<b>추가 질문</b> ${hl(d.fq, terms)}<br>` : ""}${d.fa ? `<b>추가 답변</b> ${hl(d.fa, terms)}` : ""}</div>` : ""}
     </article>`).join("") : `<p class="empty">찾는 내용이 없어요. 다른 단어로 찾아보거나 Q&amp;A 시트에 질문을 남겨 주세요.</p>`;
 }
