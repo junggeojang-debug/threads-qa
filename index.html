@@ -193,7 +193,7 @@ $("#links").addEventListener("click", e => {
   e.preventDefault();
   location.href = outUrl(a.dataset.u);
 });
-$("#chips").innerHTML = `<button class="chip lkchip" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크</button>` + CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("");
+$("#chips").innerHTML = CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("") + `<button class="chip lkchip" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크</button>`;
 $("#lkbtn").addEventListener("click", () => { const b = $("#linkbox"); b.hidden = !b.hidden; $("#lkbtn").setAttribute("aria-expanded", String(!b.hidden)); if (!b.hidden) b.scrollIntoView({block: "nearest"}); });
 $("#q").addEventListener("input", render);
 $("#clear").addEventListener("click", () => { $("#q").value = ""; render(); $("#q").focus(); });
