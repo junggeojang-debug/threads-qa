@@ -39,7 +39,8 @@ h1{font-family:var(--display);font-size:1.6rem;margin:0 0 2px;letter-spacing:-.0
 .chipset{display:contents}
 .chiplab{font-size:.82rem;font-weight:700;color:#d7efe4;margin-right:2px}
 .titlerow{display:flex;flex-direction:column;align-items:stretch;gap:10px}
-.lkbtn{font:inherit;font-size:1.2rem;font-weight:800;padding:14px 18px;width:100%;border-radius:12px;border:0;background:var(--mark);color:#111813;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lkbtn{font:inherit;font-size:1.02rem;font-weight:800;padding:13px 8px;width:100%;white-space:normal!important;border-radius:12px;border:0;background:var(--mark);color:#111813;cursor:pointer;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .lkbtn[aria-expanded="true"]{background:#fff;color:var(--head)}
 .chip{font:inherit;font-size:.9rem;font-weight:700;padding:5px 13px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
 .chip:hover,.chip:focus-visible{background:var(--mark);color:#111813;outline:none}
@@ -62,6 +63,15 @@ h1{font-family:var(--display);font-size:1.6rem;margin:0 0 2px;letter-spacing:-.0
 .more b{color:var(--a);font-weight:700}
 mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px;font-weight:700}
 .links{margin-top:12px}
+.cur{margin-top:12px;background:#fff;color:#111813;border-radius:12px;padding:12px 14px}
+.curtime{margin:0 0 8px;font-weight:700;font-size:.9rem;color:var(--head)}
+.curlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.curlist li{border:1px solid #d9e2dc;border-radius:10px;padding:10px 12px}
+.curlist li.next{border:2px solid var(--a);background:#fff4ec}
+.curlist li.past{opacity:.6}
+.curh{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.curh small{font-weight:700;color:var(--a);white-space:nowrap}
+.curlist li p{margin:4px 0 0;font-size:.9rem;line-height:1.55}
 .chip.lkchip{background:var(--mark);color:#111813}
 .links h2{font-family:var(--display);font-size:1.05rem;margin:0 0 8px}
 .lk{display:flex;flex-wrap:wrap;gap:8px}
@@ -75,8 +85,9 @@ mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px
 <body>
 
 <header><div class="hin">
-    <div class="titlerow"><h1>3분 스레드 Q&amp;A 검색</h1><button class="lkbtn" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크 ▾</button></div>
+    <div class="titlerow"><h1>3분 스레드 Q&amp;A 검색</h1><div class="btnrow"><button class="lkbtn" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크 ▾</button><button class="lkbtn" type="button" id="curbtn" aria-expanded="false">📚 커리큘럼·시간표 ▾</button></div></div>
     <section class="links" id="linkbox" hidden aria-label="자주 쓰는 링크"><div class="lk" id="links"></div></section>
+    <section class="cur" id="curbox" hidden aria-label="커리큘럼·시간표"><p class="curtime">정규 강의 · 매주 목요일 오후 7시 줌 라이브 (공휴일 주는 수요일)</p><ol class="curlist" id="curlist"></ol></section>
     <p class="sub">궁금한 걸 단어나 문장으로 넣으면 비슷한 질문과 답이 관련 높은 순으로 나와요.</p>
     <div class="box">
       <input id="q" type="search" placeholder="예: 오토스레드 연결이 안 돼요" autocomplete="off" aria-label="검색어">
@@ -95,6 +106,26 @@ const DATA = [{"t": "1주차 전", "q": "스레드 아이디는 어떻게 만들
 const CHIPS = ["오토스레드", "수익화", "쿠팡파트너스", "인증", "계정", "링크", "스하리", "사진", "프로필", "정지"];
 // 3기 정규 강의 날짜 — 다음 기수엔 여기만 바꾸기
 const LESSONS = {1: "2026-12-03", 2: "2026-12-10", 3: "2026-12-17", 4: "2026-12-23", 5: "2026-12-30"};
+const CURRICULUM = [
+  [1, "알고리즘 이해 + 팔로워 300명", "안전한 계정 세팅, 팔로워별 게시글 수, 스레드 떡상 공식, 지표 읽기, AI 자동 생성기, 오토스레드 농장으로 계정 키우기"],
+  [2, "첫 수익 + 월 수익 구조", "마법의 3줄 공식, 수익화 글이 안 먹힌 이유, 먹히는 댓글 설계, 오토스레드 30초 글쓰기, 쿠파스 상품 소싱, 저작권 걱정 없는 수익화 글"],
+  [3, "쿠파스로 월 50만 원", "잘 먹히는 카테고리·검색어, 월별·시즌 트렌드, 최종 목표와 루틴, 쿠파스 최종 승인 조건, AI 이미지 생성기, 트렌드 매거진"],
+  [4, "앱테크·제휴 마케팅", "앱테크 수익 구조와 글의 구조, 뉴스픽 파트너스, 금지 키워드·카테고리, 1분 복붙 게시글"],
+  [5, "원 소스 멀티 유즈", "쇼핑 릴스 제작 방법, 쿠파스 판매용 사이트·자동DM, 토스 쇼핑, 네이버 클립"]
+];
+function renderCur(){
+  const now = new Date();
+  let nextMarked = false;
+  $("#curlist").innerHTML = CURRICULUM.map(([n, title, body]) => {
+    const [y, m, dd] = LESSONS[n].split("-");
+    const end = new Date(LESSONS[n] + "T21:00:00+09:00");
+    const wd = "일월화수목금토"[new Date(LESSONS[n] + "T12:00:00+09:00").getDay()];
+    let cls = "", tag = "";
+    if (now >= end) { cls = "past"; tag = "지난 수업"; }
+    else if (!nextMarked) { cls = "next"; tag = "다음 수업"; nextMarked = true; }
+    return `<li class="${cls}"><div class="curh"><span>${n}회차 · ${+m}/${+dd}(${wd})</span><small>${tag}</small></div><p><b>${esc(title)}</b><br>${esc(body)}</p></li>`;
+  }).join("");
+}
 function lessonNote(d){
   if (!d.n || !LESSONS[d.n]) return "";
   const day = new Date(LESSONS[d.n] + "T21:00:00+09:00");
@@ -210,6 +241,8 @@ $("#links").addEventListener("click", e => {
   location.href = outUrl(a.dataset.u);
 });
 $("#chips").innerHTML = CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("");
+renderCur();
+$("#curbtn").addEventListener("click", () => { const b = $("#curbox"); b.hidden = !b.hidden; $("#curbtn").setAttribute("aria-expanded", String(!b.hidden)); $("#curbtn").textContent = b.hidden ? "📚 커리큘럼·시간표 ▾" : "📚 커리큘럼·시간표 ▴"; });
 $("#lkbtn").addEventListener("click", () => { const b = $("#linkbox"); b.hidden = !b.hidden; $("#lkbtn").setAttribute("aria-expanded", String(!b.hidden)); $("#lkbtn").textContent = b.hidden ? "🔗 자주 쓰는 링크 ▾" : "🔗 자주 쓰는 링크 ▴"; });
 $("#q").addEventListener("input", render);
 $("#clear").addEventListener("click", () => { $("#q").value = ""; render(); $("#q").focus(); });
