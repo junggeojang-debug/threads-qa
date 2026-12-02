@@ -181,7 +181,10 @@ document.addEventListener("click", e => {
   if (c){ $("#q").value = c.dataset.w; render(); }
 });
 // 링크는 항상 새 창으로 (사장님 12-02). 앱 연결(intent)은 같은 창을 바꿔버려서 뺌
-$("#links").innerHTML = LINKS.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join("");
+// 카톡 안에서 열었으면 카톡 브라우저 말고 폰 기본 브라우저(크롬·사파리)로 열기
+const KAKAO = /KAKAOTALK/i.test(navigator.userAgent);
+const outUrl = u => KAKAO ? `kakaotalk://web/openExternal?url=${encodeURIComponent(u)}` : u;
+$("#links").innerHTML = LINKS.map(([n, u]) => `<a href="${outUrl(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join("");
 $("#chips").innerHTML = CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("");
 $("#q").addEventListener("input", render);
 $("#clear").addEventListener("click", () => { $("#q").value = ""; render(); $("#q").focus(); });
