@@ -64,6 +64,7 @@ h1{font-family:var(--display);font-size:1.6rem;margin:0 0 2px;letter-spacing:-.0
 mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px;font-weight:700}
 .links{margin-top:12px}
 .cur{margin-top:12px;background:#fff;color:#111813;border-radius:12px;padding:12px 14px}
+.curm{margin-top:16px!important;color:var(--a)!important}
 .curtime{margin:0 0 8px;font-weight:700;font-size:.9rem;color:var(--head)}
 .curlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .curlist li{border:1px solid #d9e2dc;border-radius:10px;padding:10px 12px}
@@ -87,7 +88,7 @@ mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px
 <header><div class="hin">
     <div class="titlerow"><h1>3분 스레드 Q&amp;A 검색</h1><div class="btnrow"><button class="lkbtn" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크 ▾</button><button class="lkbtn" type="button" id="curbtn" aria-expanded="false">📚 커리큘럼·시간표 ▾</button></div></div>
     <section class="links" id="linkbox" hidden aria-label="자주 쓰는 링크"><div class="lk" id="links"></div></section>
-    <section class="cur" id="curbox" hidden aria-label="커리큘럼·시간표"><p class="curtime">정규 강의 · 매주 목요일 오후 7시 줌 라이브 (공휴일 주는 수요일)</p><ol class="curlist" id="curlist"></ol></section>
+    <section class="cur" id="curbox" hidden aria-label="커리큘럼·시간표"><p class="curtime">정규 강의 · 매주 목요일 오후 7시 줌 라이브 (공휴일 주는 수요일)</p><ol class="curlist" id="curlist"></ol><p class="curtime curm">마스터반 · 피드백 특강 9회 + 추가 특강 5회 + 강사 초청 특강 + 브랜딩 특강</p><ol class="curlist" id="curmaster"></ol></section>
     <p class="sub">궁금한 걸 단어나 문장으로 넣으면 비슷한 질문과 답이 관련 높은 순으로 나와요.</p>
     <div class="box">
       <input id="q" type="search" placeholder="예: 오토스레드 연결이 안 돼요" autocomplete="off" aria-label="검색어">
@@ -113,6 +114,32 @@ const CURRICULUM = [
   [4, "앱테크·제휴 마케팅", "앱테크 수익 구조와 글의 구조, 뉴스픽 파트너스, 금지 키워드·카테고리, 1분 복붙 게시글"],
   [5, "원 소스 멀티 유즈", "쇼핑 릴스 제작 방법, 쿠파스 판매용 사이트·자동DM, 토스 쇼핑, 네이버 클립"]
 ];
+// 마스터반 일정 (커리큘럼 이미지 기준, 다음 기수엔 여기만 바꾸기)
+const MASTER = [
+  ["2026-12-08", "피드백 특강 1", ""], ["2026-12-15", "피드백 특강 2", ""], ["2026-12-21", "피드백 특강 3", ""],
+  ["2027-01-05", "피드백 특강 4", ""],
+  ["2027-01-07", "추가 특강 1 · 스레드×쇼핑 릴스×네이버 클립", "쇼핑 릴스 A to Z(소싱부터 TTS까지), 무료 툴로 릴스·네이버 클립, 자동 DM 무료/유료"],
+  ["2027-01-12", "피드백 특강 5", ""],
+  ["2027-01-21", "추가 특강 2 · 쇼핑 릴스 기초", "인스타 콘텐츠 벤치마킹, TTS 제작, 캡컷+브루, 모자이크·화면 보정"],
+  ["2027-01-26", "피드백 특강 6", ""],
+  ["2027-01-28", "추가 특강 3 · 쇼핑 릴스 자동화", "클로드 세팅, 소싱법과 카테고리, 스레드 텍스트 공식을 릴스에, 릴스 프롬프트 I"],
+  ["2027-02-02", "피드백 특강 7", ""],
+  ["2027-02-04", "추가 특강 4 · 카테고리 확장", "패션·리빙·식품 떡상 공식, 릴스 프롬프트 II, 인스타 캐러셀 자동화, 광고 제안서 AI"],
+  ["2027-02-11", "추가 특강 5 · 글로벌", "페이오니아, 아마존 어필리에이트, 국가별 운영 전략, 오토스레드 일본 자동화, 정산"],
+  ["2027-02-16", "피드백 특강 8", ""], ["2027-02-18", "초청 특강 · 제주서영님", ""], ["2027-02-23", "초청 특강 · 아모르님", ""],
+  ["2027-02-27", "오프라인 피드백", ""], ["2027-03-02", "초청 특강 · 월억남님", ""], ["2027-03-04", "초청 특강 · 둥둥아빠님", ""],
+  ["2027-03-06", "오프라인 피드백", ""], ["2027-03-11", "초청 특강 · 카라반님", ""], ["2027-03-13", "브랜딩 특강", ""],
+  ["2027-03-18", "초청 특강 · 엘리B님", ""], ["2027-03-20", "우수 수강생 세영님 특강", ""], ["2027-03-25", "피드백 특강 9", ""]
+];
+function dayLabel(iso){ const [, m, dd] = iso.split("-"); return `${+m}/${+dd}(${"일월화수목금토"[new Date(iso + "T12:00:00+09:00").getDay()]})`; }
+function renderMaster(){
+  const now = new Date(); let nextMarked = false;
+  $("#curmaster").innerHTML = MASTER.map(([iso, title, body]) => {
+    const end = new Date(iso + "T21:00:00+09:00"); let cls = "", tag = "";
+    if (now >= end) { cls = "past"; tag = "지남"; } else if (!nextMarked) { cls = "next"; tag = "다음"; nextMarked = true; }
+    return `<li class="${cls}"><div class="curh"><span>${dayLabel(iso)} · ${esc(title)}</span><small>${tag}</small></div>${body ? `<p>${esc(body)}</p>` : ""}</li>`;
+  }).join("");
+}
 function renderCur(){
   const now = new Date();
   let nextMarked = false;
@@ -241,7 +268,7 @@ $("#links").addEventListener("click", e => {
   location.href = outUrl(a.dataset.u);
 });
 $("#chips").innerHTML = CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("");
-renderCur();
+renderCur(); renderMaster();
 $("#curbtn").addEventListener("click", () => { const b = $("#curbox"); b.hidden = !b.hidden; $("#curbtn").setAttribute("aria-expanded", String(!b.hidden)); $("#curbtn").textContent = b.hidden ? "📚 커리큘럼·시간표 ▾" : "📚 커리큘럼·시간표 ▴"; });
 $("#lkbtn").addEventListener("click", () => { const b = $("#linkbox"); b.hidden = !b.hidden; $("#lkbtn").setAttribute("aria-expanded", String(!b.hidden)); $("#lkbtn").textContent = b.hidden ? "🔗 자주 쓰는 링크 ▾" : "🔗 자주 쓰는 링크 ▴"; });
 $("#q").addEventListener("input", render);
