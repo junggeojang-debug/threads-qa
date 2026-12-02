@@ -67,7 +67,7 @@ header.open{position:static}
 a.lkbtn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
 body.curonly header{position:static}
 body.curonly .sub, body.curonly .box, body.curonly .chips, body.curonly .btnrow, body.curonly .wrap{display:none}
-body.curonly h1::after{content:" · 3기 캘린더"}
+
 body.curonly .hin{max-width:1100px}
 .cal{margin-top:12px;background:#fff;color:#111813;border-radius:12px;padding:12px}
 .cal-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.85rem;font-weight:700;margin:0 0 10px}
@@ -344,6 +344,7 @@ $("#lkbtn").addEventListener("click", () => togglePanel("lkbtn"));
 // 커리큘럼은 새 창(curriculum.html = 같은 파일, 커리큘럼만 보이게)
 if (/curriculum\.html$/.test(location.pathname || "")) {
   document.body.classList.add("curonly");
+  document.querySelector("h1").textContent = "3분 스레드 3기 캘린더";
   renderCal();
   $("#calbox").hidden = false;
   $("#curbox").hidden = false;
