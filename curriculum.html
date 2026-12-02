@@ -97,10 +97,10 @@ body.curonly .hin{max-width:1100px}
 .ag-date.sun small,.ag-date.hol small{color:#d6336c}
 .ag-row .cal-ev{margin:0 0 4px}
 .mshort{display:none}
-.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .mhead{text-align:center;font-weight:800;font-size:.85rem;color:#4f5a52;padding:4px 0}
 .mhead.sun{color:#d6336c}
-.mcell{font:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:78px;padding:6px;border:1px solid #e1e7e3;border-radius:8px;background:#fafbfa;color:#111813;cursor:default}
+.mcell{min-width:0;overflow:hidden;font:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:78px;padding:6px;border:1px solid #e1e7e3;border-radius:8px;background:#fafbfa;color:#111813;cursor:default}
 .mcell.blank{border:0;background:transparent}
 .mcell.has{cursor:pointer;background:#fff}
 .mcell.has:hover,.mcell.has:focus-visible{outline:2px solid var(--accent)}
