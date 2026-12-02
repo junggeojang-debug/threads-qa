@@ -270,10 +270,20 @@ $("#links").addEventListener("click", e => {
 });
 $("#chips").innerHTML = CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("");
 renderCur(); renderMaster();
-const syncHead = () => document.querySelector("header").classList.toggle("open", !$("#curbox").hidden || !$("#linkbox").hidden);
-document.addEventListener("click", e => { if (e.target.closest("#curbtn, #lkbtn")) setTimeout(syncHead, 0); });
-$("#curbtn").addEventListener("click", () => { const b = $("#curbox"); b.hidden = !b.hidden; $("#curbtn").setAttribute("aria-expanded", String(!b.hidden)); $("#curbtn").textContent = b.hidden ? "📚 커리큘럼·시간표 ▾" : "📚 커리큘럼·시간표 ▴"; });
-$("#lkbtn").addEventListener("click", () => { const b = $("#linkbox"); b.hidden = !b.hidden; $("#lkbtn").setAttribute("aria-expanded", String(!b.hidden)); $("#lkbtn").textContent = b.hidden ? "🔗 자주 쓰는 링크 ▾" : "🔗 자주 쓰는 링크 ▴"; });
+// 버튼 두 개는 하나만 열리게 (사장님 12-02: 링크 누르면 커리큘럼은 닫혀야 함)
+const PANELS = {lkbtn: ["linkbox", "🔗 자주 쓰는 링크"], curbtn: ["curbox", "📚 커리큘럼·시간표"]};
+function togglePanel(id){
+  const opening = $("#" + PANELS[id][0]).hidden;
+  for (const [b, [box, label]] of Object.entries(PANELS)) {
+    const on = opening && b === id;
+    $("#" + box).hidden = !on;
+    $("#" + b).setAttribute("aria-expanded", String(on));
+    $("#" + b).textContent = label + (on ? " ▴" : " ▾");
+  }
+  document.querySelector("header").classList.toggle("open", opening);
+}
+$("#lkbtn").addEventListener("click", () => togglePanel("lkbtn"));
+$("#curbtn").addEventListener("click", () => togglePanel("curbtn"));
 $("#q").addEventListener("input", render);
 $("#clear").addEventListener("click", () => { $("#q").value = ""; render(); $("#q").focus(); });
 render();
