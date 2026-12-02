@@ -184,7 +184,14 @@ document.addEventListener("click", e => {
 // 카톡 안에서 열었으면 카톡 브라우저 말고 폰 기본 브라우저(크롬·사파리)로 열기
 const KAKAO = /KAKAOTALK/i.test(navigator.userAgent);
 const outUrl = u => KAKAO ? `kakaotalk://web/openExternal?url=${encodeURIComponent(u)}` : u;
-$("#links").innerHTML = LINKS.map(([n, u]) => `<a href="${outUrl(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join("");
+$("#links").innerHTML = LINKS.map(([n, u]) => `<a href="${u}" data-u="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join("");
+// 카톡: 새 창(target) 대신 같은 화면에서 카톡 전용 주소로 넘겨야 바깥 브라우저가 열림
+$("#links").addEventListener("click", e => {
+  const a = e.target.closest("a[data-u]");
+  if (!a || !KAKAO) return;
+  e.preventDefault();
+  location.href = outUrl(a.dataset.u);
+});
 $("#chips").innerHTML = CHIPS.map(w => `<button class="chip" type="button" data-w="${w}">${w}</button>`).join("");
 $("#q").addEventListener("input", render);
 $("#clear").addEventListener("click", () => { $("#q").value = ""; render(); $("#q").focus(); });
