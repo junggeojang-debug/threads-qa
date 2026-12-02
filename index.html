@@ -163,7 +163,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest(".copy");
   if (b){
     const d = DATA[+b.dataset.i];
-    const txt = `Q. ${d.q}\n\nA. ${d.a}` + (d.fa ? `\n\n${d.fa}` : "");
+    const txt = d.a + (d.fa ? `\n\n${d.fa}` : "");  // 조교 요청 12-02: 답만 복사
     const ok = () => { b.textContent = "복사됨"; b.classList.add("done"); setTimeout(() => { b.textContent = "답변 복사"; b.classList.remove("done"); }, 1500); };
     navigator.clipboard.writeText(txt).then(ok).catch(() => {
       const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select();
