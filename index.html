@@ -271,7 +271,7 @@ function renderCal(){
     mg += `</div>`;
   }
   window.__EV = ev;
-  $("#calbox").innerHTML = legend + `<p class="cal-hint">⭐ 날짜를 누르면 그날 배우는 내용이 크게 나와요 👇</p><div class="calgrid">${mg}</div>`  /* 세로 일정표는 뺌: 사장님 12-02 달력이 낫다 */ +
+  $("#calbox").innerHTML = legend + `<p class="cal-hint">👇 날짜를 누르면 수업 내용이 크게 나와요</p><div class="calgrid">${mg}</div>`  /* 세로 일정표는 뺌: 사장님 12-02 달력이 낫다 */ +
     `<div class="dayzoom" id="dayzoom" hidden><div class="dz-card"><button type="button" class="dz-x" id="dzx" aria-label="닫기">✕</button><div id="dzbody"></div></div></div>`;
   $("#calbox").addEventListener("click", e => {
     const c = e.target.closest(".mcell.has, .ag-row");
