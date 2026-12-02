@@ -99,7 +99,9 @@ body.curonly .hin{max-width:1100px}
 .chip.lkchip{background:var(--mark);color:#111813}
 .links h2{font-family:var(--display);font-size:1.05rem;margin:0 0 8px}
 .lk{display:flex;flex-wrap:wrap;gap:8px}
-.lk a{font-weight:700;font-size:.95rem;padding:9px 14px;border-radius:10px;background:#fff;color:var(--head);text-decoration:none}
+.lk a{font-weight:700;font-size:.95rem;padding:9px 14px;border-radius:10px;background:#fff;color:#0b57d0;text-decoration:underline;text-underline-offset:3px}
+.lk a::before{content:"🔗 ";text-decoration:none;display:inline-block;margin-right:2px}
+.lk a::after{content:" ↗";text-decoration:none;display:inline-block;margin-left:2px}
 .lk a:hover,.lk a:focus-visible{background:var(--mark);color:#111813;outline:none}
 .empty{color:var(--muted);text-align:center;padding:40px 0}
 .foot{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
