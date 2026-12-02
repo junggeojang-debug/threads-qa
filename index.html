@@ -55,7 +55,9 @@ h1{font-family:var(--display);font-size:1.6rem;margin:0 0 2px;letter-spacing:-.0
 .more{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.95rem}
 .more b{color:var(--a);font-weight:700}
 mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px;font-weight:700}
-.links{margin-top:16px}
+.topband{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap.tl{padding-block:14px}
+.links{margin:0}
 .links h2{font-family:var(--display);font-size:1.05rem;margin:0 0 8px}
 .lk{display:flex;flex-wrap:wrap;gap:8px}
 .lk a{font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:10px;background:var(--card);border:2px solid var(--accent);color:var(--accent);text-decoration:none}
@@ -67,6 +69,9 @@ mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px
 </head>
 <body>
 
+<div class="topband"><div class="wrap tl">
+  <section class="links" aria-label="자주 쓰는 링크"><h2>🔗 자주 쓰는 링크</h2><div class="lk" id="links"></div></section>
+</div></div>
 <header><div class="hin">
     <h1>3분 스레드 Q&amp;A 검색</h1>
     <p class="sub">궁금한 걸 단어나 문장으로 넣으면 비슷한 질문과 답이 관련 높은 순으로 나와요.</p>
@@ -77,7 +82,6 @@ mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px
     <div class="chips" id="chips"></div>
   </div></header>
 <div class="wrap">
-  <section class="links" aria-label="자주 쓰는 링크"><h2>🔗 자주 쓰는 링크</h2><div class="lk" id="links"></div></section>
   <div id="count"></div>
   <div class="list" id="list"></div>
   <p class="foot">강사님·조교 답변을 모은 거예요. 내 상황과 다르면 Q&amp;A 시트나 조교에게 물어봐 주세요.</p>
