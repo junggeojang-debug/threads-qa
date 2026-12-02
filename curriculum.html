@@ -30,7 +30,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .hin{padding-block:18px 14px}
 .wrap{padding-block:0 48px}
 h1{font-family:var(--display);font-size:1.6rem;margin:0 0 2px;letter-spacing:-.01em;text-wrap:balance;color:#fff}
-.sub{color:#d7efe4;font-size:.92rem;margin:0 0 12px}
+.sub{color:#d7efe4;font-size:.92rem;margin:14px 0 10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}
 .box{display:flex;gap:8px}
 #q{flex:1;min-width:0;font:inherit;font-size:1.1rem;font-weight:500;padding:13px 16px;border:3px solid transparent;border-radius:12px;background:#fff;color:#111813}
 #q:focus{outline:none;border-color:var(--mark)}
@@ -67,7 +67,24 @@ header.open{position:static}
 a.lkbtn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
 body.curonly header{position:static}
 body.curonly .sub, body.curonly .box, body.curonly .chips, body.curonly .btnrow, body.curonly .wrap{display:none}
-body.curonly h1::after{content:" · 커리큘럼·시간표"}
+body.curonly h1::after{content:" · 3기 캘린더"}
+body.curonly .hin{max-width:1100px}
+.cal{margin-top:12px;background:#fff;color:#111813;border-radius:12px;padding:12px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.85rem;font-weight:700;margin:0 0 10px}
+.cal-legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.cal-month{font-family:var(--display);font-size:1.15rem;margin:14px 0 6px;color:var(--head)}
+.cal-head,.cal-week{display:flex;gap:3px}
+.cal-head div{font-size:.75rem;font-weight:700;text-align:center;color:#4f5a52}
+.cal-week{margin-bottom:3px}
+.cal-week>div,.cal-head>div{flex:1 1 0;min-width:0}
+.cal-week>div.has,.cal-head>div.has{flex:5 1 0}
+.cal-day{border:1px solid #e1e7e3;border-radius:8px;padding:4px 5px;min-height:46px;background:#fafbfa}
+.cal-day .d{font-size:.72rem;font-weight:700;color:#7a857d}
+.cal-day.sun .d,.cal-day.hol .d{color:#d6336c}
+.cal-day.today{outline:3px solid var(--mark)}
+.cal-ev{border-radius:6px;padding:4px 6px;margin-top:3px;font-size:.8rem;line-height:1.35;color:#111813;background:var(--c)}
+.cal-ev b{display:block;font-size:.84rem}
+.cal-day.past{opacity:.55}
 .cur{margin-top:12px;background:#fff;color:#111813;border-radius:12px;padding:12px 14px}
 .curm{margin-top:16px!important;color:var(--a)!important}
 .curtime{margin:0 0 8px;font-weight:700;font-size:.9rem;color:var(--head)}
@@ -91,8 +108,9 @@ body.curonly h1::after{content:" · 커리큘럼·시간표"}
 <body>
 
 <header><div class="hin">
-    <div class="titlerow"><h1>3분 스레드 Q&amp;A 검색</h1><div class="btnrow"><button class="lkbtn" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크 ▾</button><a class="lkbtn" id="curbtn" href="curriculum.html" target="_blank" rel="noopener">📚 커리큘럼·시간표 ↗</a></div></div>
+    <div class="titlerow"><h1>3분 스레드 Q&amp;A 검색</h1><div class="btnrow"><button class="lkbtn" type="button" id="lkbtn" aria-expanded="false">🔗 자주 쓰는 링크 ▾</button><a class="lkbtn" id="curbtn" href="curriculum.html" target="_blank" rel="noopener">📅 커리큘럼·캘린더 ↗</a></div></div>
     <section class="links" id="linkbox" hidden aria-label="자주 쓰는 링크"><div class="lk" id="links"></div></section>
+    <section class="cal" id="calbox" hidden aria-label="캘린더"></section>
     <section class="cur" id="curbox" hidden aria-label="커리큘럼·시간표"><p class="curtime">🟢 정규 강의 (일반반·마스터반 모두) · 매주 목요일 오후 7시 줌 라이브, 공휴일 주는 수요일</p><ol class="curlist" id="curlist"></ol><p class="curtime curm">🟠 마스터반만 · 피드백 특강 9회 + 추가 특강 5회 + 강사 초청 특강 + 브랜딩 특강</p><ol class="curlist" id="curmaster"></ol></section>
     <p class="sub">궁금한 걸 단어나 문장으로 넣으면 비슷한 질문과 답이 관련 높은 순으로 나와요.</p>
     <div class="box">
@@ -144,6 +162,41 @@ function renderMaster(){
     if (now >= end) { cls = "past"; tag = "지남"; } else if (!nextMarked) { cls = "next"; tag = "다음"; nextMarked = true; }
     return `<li class="${cls}"><div class="curh"><span>${dayLabel(iso)} · ${esc(title)}</span><small>${tag}</small></div>${body ? `<p>${esc(body)}</p>` : ""}</li>`;
   }).join("");
+}
+// 캘린더: 수업 있는 날은 넓게+간략 내용, 빈 날은 좁게 (사장님 12-02)
+const C_REG = "#c3f0d9", C_MAS = "#ffd8c2", C_EXT = "#ffb48a", C_HOL = "#ffe0ea";
+const SHORT = {1: "계정 세팅·알고리즘·농장", 2: "마법의 3줄·댓글·쿠파스 소싱", 3: "쿠파스 카테고리·트렌드·승인", 4: "앱테크·뉴스픽·금지어", 5: "쇼핑 릴스·자동DM·네이버 클립"};
+const HOLI = {"2026-11-29": "라이브 특강", "2026-12-25": "크리스마스", "2027-01-01": "새해 첫날", "2027-02-07": "설 연휴", "2027-02-08": "설 연휴", "2027-02-09": "설 연휴", "2027-03-01": "삼일절"};
+function calEvents(){
+  const ev = {};
+  const add = (iso, o) => (ev[iso] = ev[iso] || []).push(o);
+  for (const [n, iso] of Object.entries(LESSONS)) add(iso, {c: C_REG, t: `정규 ${n}회차 19시`, s: SHORT[n]});
+  for (const [iso, title] of MASTER) {
+    const ext = title.startsWith("추가") || title.includes("초청") || title.includes("브랜딩") || title.includes("세영");
+    const [main, sub] = title.split(" · ");
+    add(iso, {c: ext ? C_EXT : C_MAS, t: (sub ? main : title) + " (마스터)", s: sub || ""});
+  }
+  for (const [iso, t] of Object.entries(HOLI)) add(iso, {c: C_HOL, t, s: "", hol: true});
+  return ev;
+}
+function renderCal(){
+  const ev = calEvents(), iso = d => d.toISOString().slice(0, 10);
+  const start = new Date("2026-11-29T00:00:00Z"), end = new Date("2027-03-27T00:00:00Z");
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  let html = `<div class="cal-legend"><span style="--c:${C_REG}">정규 (일반반·마스터반)</span><span style="--c:${C_MAS}">피드백 특강 (마스터)</span><span style="--c:${C_EXT}">추가·초청 특강 (마스터)</span><span style="--c:${C_HOL}">휴일·행사</span></div>`;
+  let month = -1;
+  for (let w = new Date(start); w <= end; w = new Date(w.getTime() + 7 * 864e5)) {
+    const days = [...Array(7)].map((_, k) => new Date(w.getTime() + k * 864e5));
+    const m = days[6].getUTCMonth();
+    if (m !== month) { month = m; html += `<h3 class="cal-month">${days[6].getUTCFullYear()}년 ${m + 1}월</h3>`; }
+    html += `<div class="cal-week">` + days.map((d, k) => {
+      const key = iso(d), list = ev[key] || [], has = list.some(e => !e.hol);
+      const cls = ["cal-day", has ? "has" : "", k === 0 ? "sun" : "", list.some(e => e.hol) ? "hol" : "", key === today ? "today" : "", key < today ? "past" : ""].join(" ");
+      return `<div class="${cls}"><div class="d">${d.getUTCMonth() + 1}/${d.getUTCDate()} ${"일월화수목금토"[k]}</div>` +
+        list.map(e => `<div class="cal-ev" style="--c:${e.c}"><b>${esc(e.t)}</b>${e.s ? esc(e.s) : ""}</div>`).join("") + `</div>`;
+    }).join("") + `</div>`;
+  }
+  $("#calbox").innerHTML = html;
 }
 function renderCur(){
   const now = new Date();
@@ -290,6 +343,8 @@ $("#lkbtn").addEventListener("click", () => togglePanel("lkbtn"));
 // 커리큘럼은 새 창(curriculum.html = 같은 파일, 커리큘럼만 보이게)
 if (/curriculum\.html$/.test(location.pathname || "")) {
   document.body.classList.add("curonly");
+  renderCal();
+  $("#calbox").hidden = false;
   $("#curbox").hidden = false;
   document.title = "3분 스레드 3기 커리큘럼·시간표";
 }
