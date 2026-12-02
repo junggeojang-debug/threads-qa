@@ -98,7 +98,7 @@ body.curonly .hin{max-width:1100px}
 .mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .mhead{text-align:center;font-weight:800;font-size:.85rem;color:#4f5a52;padding:4px 0}
 .mhead.sun{color:#d6336c}
-.mcell{font:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:96px;padding:6px;border:1px solid #e1e7e3;border-radius:8px;background:#fafbfa;color:#111813;cursor:default}
+.mcell{font:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:78px;padding:6px;border:1px solid #e1e7e3;border-radius:8px;background:#fafbfa;color:#111813;cursor:default}
 .mcell.blank{border:0;background:transparent}
 .mcell.has{cursor:pointer;background:#fff}
 .mcell.has:hover,.mcell.has:focus-visible{outline:2px solid var(--accent)}
@@ -106,7 +106,7 @@ body.curonly .hin{max-width:1100px}
 .mcell.past{opacity:.55}
 .mnum{font-weight:800;font-size:.85rem;color:#4f5a52}
 .mcell.red .mnum{color:#d6336c}
-.mev{display:block;border-radius:5px;padding:3px 5px;font-size:.78rem;font-weight:700;line-height:1.3;background:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mev{display:block;align-self:stretch;border-radius:5px;padding:3px 5px;font-size:.78rem;font-weight:700;line-height:1.3;background:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dayzoom{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
 .dz-card{position:relative;background:#fff;color:#111813;border-radius:16px;padding:24px 22px;width:min(520px,100%);max-height:85vh;overflow:auto}
 .dz-x{position:absolute;top:10px;right:12px;font:inherit;font-size:1.2rem;border:0;background:transparent;cursor:pointer;color:#4f5a52}
@@ -198,7 +198,7 @@ function renderMaster(){
 // 캘린더: 수업 있는 날은 넓게+간략 내용, 빈 날은 좁게 (사장님 12-02)
 const C_REG = "#c3f0d9", C_MAS = "#ffd8c2", C_EXT = "#ffb48a", C_HOL = "#ffe0ea";
 const SHORT = {1: "계정 세팅·알고리즘·농장", 2: "마법의 3줄·댓글·쿠파스 소싱", 3: "쿠파스 카테고리·트렌드·승인", 4: "앱테크·뉴스픽·금지어", 5: "쇼핑 릴스·자동DM·네이버 클립"};
-const HOLI = {"2026-11-29": "라이브 특강", "2026-12-25": "크리스마스", "2027-01-01": "새해 첫날", "2027-02-07": "설 연휴", "2027-02-08": "설 연휴", "2027-02-09": "설 연휴", "2027-03-01": "삼일절"};
+const HOLI = {"2026-12-25": "크리스마스", "2027-01-01": "새해 첫날", "2027-02-07": "설 연휴", "2027-02-08": "설 연휴", "2027-02-09": "설 연휴", "2027-03-01": "삼일절"};
 function calEvents(){
   const ev = {};
   const add = (iso, o) => (ev[iso] = ev[iso] || []).push(o);
@@ -240,7 +240,7 @@ function renderCal(){
   const legend = html.slice(0, html.indexOf("</div>") + 6);
   // PC용 일반 달력: 달마다 7칸 같은 너비, 칸에는 제목만, 누르면 크게 보기 (사장님 12-02)
   let mg = "";
-  for (const [y, m] of [[2026, 10], [2026, 11], [2027, 0], [2027, 1], [2027, 2]]) {
+  for (const [y, m] of [[2026, 11], [2027, 0], [2027, 1], [2027, 2]]) {
     const first = new Date(Date.UTC(y, m, 1)), days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
     const keys = [...Array(days)].map((_, i) => new Date(Date.UTC(y, m, i + 1)).toISOString().slice(0, 10));
     if (!keys.some(k => ev[k])) continue;
