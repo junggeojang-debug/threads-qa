@@ -86,6 +86,16 @@ body.curonly .hin{max-width:1100px}
 .cal-ev{border-radius:6px;padding:4px 6px;margin-top:3px;font-size:.8rem;line-height:1.35;color:#111813;background:var(--c)}
 .cal-ev b{display:block;font-size:.84rem}
 .cal-day.past{opacity:.55}
+.agenda{display:none}
+.ag-month{font-family:var(--display);font-size:1.15rem;margin:16px 0 6px;color:var(--head)}
+.ag-row{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid #eef2ef}
+.ag-row.past{opacity:.5}
+.ag-row.today .ag-date{background:var(--mark);border-radius:6px}
+.ag-date{font-weight:800;font-size:.95rem;padding:2px 4px;text-align:center}
+.ag-date small{display:block;font-weight:700;font-size:.75rem;color:#7a857d}
+.ag-date.sun small,.ag-date.hol small{color:#d6336c}
+.ag-row .cal-ev{margin:0 0 4px}
+@media (max-width:700px){.calgrid{display:none}.agenda{display:block}}
 .cur{margin-top:12px;background:#fff;color:#111813;border-radius:12px;padding:12px 14px}
 .curm{margin-top:16px!important;color:var(--a)!important}
 .curtime{margin:0 0 8px;font-weight:700;font-size:.9rem;color:var(--head)}
@@ -199,7 +209,17 @@ function renderCal(){
         list.map(e => `<div class="cal-ev" style="--c:${e.c}"><b>${esc(e.t)}</b>${e.s ? esc(e.s) : ""}</div>`).join("") + `</div>`;
     }).join("") + `</div>`;
   }
-  $("#calbox").innerHTML = html;
+  // 폰용 세로 일정표: 일정 있는 날만 한 줄씩
+  let ag = "", agm = -1;
+  for (const key of Object.keys(ev).sort()) {
+    const d = new Date(key + "T00:00:00Z"), m = d.getUTCMonth(), k = d.getUTCDay(), list = ev[key];
+    if (m !== agm) { agm = m; ag += `<h3 class="ag-month">${d.getUTCFullYear()}년 ${m + 1}월</h3>`; }
+    const dcls = ["ag-date", k === 0 ? "sun" : "", list.some(e => e.hol) ? "hol" : ""].join(" ");
+    ag += `<div class="ag-row ${key === today ? "today" : ""} ${key < today ? "past" : ""}"><div class="${dcls}">${m + 1}/${d.getUTCDate()}<small>${"일월화수목금토"[k]}요일</small></div><div>` +
+      list.map(e => `<div class="cal-ev" style="--c:${e.c}"><b>${esc(e.t)}</b>${e.s ? esc(e.s) : ""}</div>`).join("") + `</div></div>`;
+  }
+  const legend = html.slice(0, html.indexOf("</div>") + 6);
+  $("#calbox").innerHTML = legend + `<div class="agenda">${ag}</div><div class="calgrid">${html.slice(legend.length)}</div>`;
 }
 function renderCur(){
   const now = new Date();
