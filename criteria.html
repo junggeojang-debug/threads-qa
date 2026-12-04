@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>기준표 모음</title>
+<style>
+:root{--bg:#f4f6f3;--ink:#111813;--mark:#b8f25c;--muted:#5d665f}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard','Malgun Gothic',sans-serif;font-size:17px}
+main{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:1.5rem;margin:6px 0 4px} .hint{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+section{background:#fff;border-radius:14px;padding:14px;margin:0 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:1.15rem;margin:2px 0 10px} img{width:100%;border-radius:8px;display:block;cursor:zoom-in}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button,a.b{font:inherit;font-weight:800;font-size:.95rem;padding:11px 14px;border-radius:10px;border:0;background:var(--mark);color:#111813;cursor:pointer;text-decoration:none}
+a.b{background:#e8ece6} pre{white-space:pre-wrap;background:#f7f8f6;border-radius:8px;padding:10px;font-size:.9rem;margin:10px 0 0;display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111813;color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.2s}
+.toast.on{opacity:1}
+</style></head><body><main>
+<h1>📊 기준표 모음 (1주차)</h1>
+<p class="hint">단톡방에 던질 땐 <b>[텍스트 복사]</b> 후 붙여넣기, 또는 폰에서 <b>표 이미지를 길게 눌러 공유 → 카카오톡</b>. 표를 누르면 크게 열려요.</p>
+<section><h2>팔로워 구간별 게시글 작성 기준표 (하루 기준)</h2>
+<a href="img/기준표_팔로워구간.jpg" target="_blank"><img src="img/기준표_팔로워구간.jpg" alt="팔로워 구간별 게시글 작성 기준표"></a>
+<div class="btns"><button data-t="t1">📋 텍스트 복사</button><a class="b" href="img/기준표_팔로워구간.jpg" download>⬇ 이미지 저장</a><button data-show="t1">미리보기</button></div>
+<pre id="t1">📊 팔로워 구간별 게시글 작성 기준표 (하루 기준)
+※ 공식 아님, 참고용이에요
+순서: 일상글 / 스하리 / 글 사이 간격 / 댓글(내 글+다른 계정) / 좋아요·리포·맞팔·팔로우 / 수익화
+
+• 0~10명: 1~3개 / 0개 / 2시간+ / 금지 / 금지 / 0개
+• 10~30명: ~3개 / ~2개 / 2시간+ / 1개 이하(2시간+ 간격) / 1~2회 / 0개
+• 30~100명: ~4개 / ~2개 / 2시간+ / 2개 이하(2시간+ 간격) / 2~3회 / 0개
+• 100~300명: ~4개 / ~2개 / 2시간+ / 2개 이하(2시간+ 간격) / 3~6회 / 0개
+• 300~500명: ~5개 / ~3개 / 1~2시간 / 5개 이하(2시간+ 간격) / 6~10회 / ~3개
+• 500~800명: ~6개 / ~3개 / 1시간+ / 1시간당 2개 이하 / 10회 이하 / 3~4개
+• 800~1,000명: ~7개 / ~5개 / 30~40분 / 1시간 2개 이하 / 10회 이하 / 4~7개
+• 1,000명+: ~10개 / ~5개 / 20~30분 / 1시간 5개 이하 / 10회 이하 / 7~10개
+
+⚠️ 수익화 글은 연달아 올리지 마세요!
+(1주차 강의자료 80쪽)</pre></section>
+<section><h2>계정 생성 간격 (핸드폰 1개 기준)</h2>
+<a href="img/기준표_계정생성텀.jpg" target="_blank"><img src="img/기준표_계정생성텀.jpg" alt="계정 생성 간격"></a>
+<div class="btns"><button data-t="t2">📋 텍스트 복사</button><a class="b" href="img/기준표_계정생성텀.jpg" download>⬇ 이미지 저장</a><button data-show="t2">미리보기</button></div>
+<pre id="t2">🗓 계정은 텀을 두고 만들어 주세요 (핸드폰 1개 기준)
+• 계정 2개 이하: 최소 3일
+• 계정 3개 이상: 7일 이상
+• 계정 4개 이상: 14일 이상
+(1주차 강의자료 73쪽)</pre></section>
+</main><div class="toast" id="toast">복사했어요! 단톡방에 붙여넣기 하세요</div>
+<script>
+const toast=()=>{const t=document.getElementById('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=async()=>{const s=document.getElementById(b.dataset.t).textContent;
+ try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast()});
+document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const p=document.getElementById(b.dataset.show);p.style.display=p.style.display==='block'?'none':'block'});
+</script></body></html>
