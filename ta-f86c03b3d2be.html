@@ -307,7 +307,7 @@ function lessonNote(d){
   const [, m, dd] = LESSONS[d.n].split("-");
   return `자세한 건 정규 ${d.n}회차(${+m}/${+dd}) 강의에서 다룰 예정이에요. 수업 따라오시면 충분해요 😊`;
 }
-const LINKS = [["오토스레드", "https://3authreads.com"], ["디하클 카페", "https://cafe.naver.com/dinohighclass", "com.nhn.android.navercafe"], ["3분 스레드 카페", "https://cafe.naver.com/3minthreads2", "com.nhn.android.navercafe"], ["필요 자료 모음 (동영쌤 정리)", "https://docs.google.com/document/d/1lHHxlL0q-T8BLKAZSX2K_nhSxTltS69oAbCIgg6fPL8/edit?tab=t.0"], ["Q&A 시트 (질문 남기기)", "https://docs.google.com/spreadsheets/d/13CIl1J15HWHDNJXF7S_dytL9Bc7BRl_AR40Bj_IxBEo/edit"], ["제미나이", "https://gemini.google.com", "com.google.android.apps.bard"], ["챗GPT", "https://chatgpt.com", "com.openai.chatgpt"]];
+const LINKS = [["오토스레드", "https://3authreads.com"], ["디하클 카페", "https://cafe.naver.com/dinohighclass", "com.nhn.android.navercafe"], ["3분 스레드 카페", "https://cafe.naver.com/3minthreads2", "com.nhn.android.navercafe"], ["필요 자료 모음 (3기)", "https://docs.google.com/document/d/1lHHxlL0q-T8BLKAZSX2K_nhSxTltS69oAbCIgg6fPL8/edit?tab=t.0"], ["Q&A 시트 (질문 남기기)", "https://docs.google.com/spreadsheets/d/13CIl1J15HWHDNJXF7S_dytL9Bc7BRl_AR40Bj_IxBEo/edit"], ["제미나이", "https://gemini.google.com", "com.google.android.apps.bard"], ["챗GPT", "https://chatgpt.com", "com.openai.chatgpt"]];
 const $ = s => document.querySelector(s);
 const norm = s => s.toLowerCase().replace(/\s+/g, "");
 DATA.forEach(d => { d._q = norm(d.q + d.fq); d._all = norm(d.q + d.a + d.fq + d.fa); });
