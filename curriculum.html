@@ -142,6 +142,9 @@ body.curonly .hin{max-width:1100px}
 .chip.lkchip{background:var(--mark);color:#111813}
 .links h2{font-family:var(--display);font-size:1.05rem;margin:0 0 8px}
 .lk{display:flex;flex-wrap:wrap;gap:8px}
+.qimg img{width:100%;border-radius:8px;margin-top:8px;display:block;border:1px solid #e3e6e1}
+.imghint{font-size:.8rem;color:var(--muted);margin:4px 0 0}
+.a span{white-space:pre-line}
 .lkrow{display:inline-flex;align-items:center;gap:4px}
 .lkcopy{font:inherit;font-size:.85rem;font-weight:800;padding:8px 10px;border-radius:10px;border:0;background:var(--mark);color:#111813;cursor:pointer}
 .lkcopy.done{background:#111813;color:#fff}
@@ -384,6 +387,7 @@ function render(){
         <button class="copy" type="button" data-i="${DATA.indexOf(d)}">답변 복사</button></div>
       <p class="q"><b class="badge">Q</b><span>${hl(d.q, terms)}</span></p>
       <p class="a"><b class="badge">A</b><span>${hl(d.a, terms)}</span></p>
+      ${d.img ? `<a class="qimg" href="${d.img}" target="_blank" rel="noopener"><img src="${d.img}" alt="강의자료 표" loading="lazy"></a><p class="imghint">📱 표를 길게 눌러 공유 → 카카오톡</p>` : ""}
       ${lessonNote(d) ? `<p class="note">📅 ${esc(lessonNote(d))}</p>` : ""}
       ${d.fq || d.fa ? `<div class="more">${d.fq ? `<b>추가 질문</b> ${hl(d.fq, terms)}<br>` : ""}${d.fa ? `<b>추가 답변</b> ${hl(d.fa, terms)}` : ""}</div>` : ""}
     </article>`).join("") : `<p class="empty">찾는 내용이 없어요. 다른 단어로 찾아보거나 Q&amp;A 시트에 질문을 남겨 주세요.</p>`;
