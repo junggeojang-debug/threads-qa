@@ -407,12 +407,12 @@ document.addEventListener("click", e => {
 const KAKAO = /KAKAOTALK/i.test(navigator.userAgent);
 const outUrl = u => KAKAO ? `kakaotalk://web/openExternal?url=${encodeURIComponent(u)}` : u;
 // 12-04 사장님: 링크는 수강생에게 복붙해 주는 일이 더 많음 → 줄마다 [복사] + 열기
-$("#links").innerHTML = LINKS.map(([n, u], i) => `<span class="lkrow"><a href="${u}" data-u="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a><button type="button" class="lkcopy" data-li="${i}">복사</button></span>`).join("");
+$("#links").innerHTML = LINKS.map(([n, u], i) => `<span class="lkrow"><a href="${u}" data-u="${u}" target="_blank" rel="noopener noreferrer">${esc(n)}</a><button type="button" class="lkcopy" data-li="${i}">링크복사</button></span>`).join("");
 $("#links").addEventListener("click", e => {
   const b = e.target.closest(".lkcopy"); if (!b) return;
   const [n, u] = LINKS[+b.dataset.li]; const txt = `${n}
 ${u}`;
-  const ok = () => { b.textContent = "복사됨"; b.classList.add("done"); setTimeout(() => { b.textContent = "복사"; b.classList.remove("done"); }, 1500); };
+  const ok = () => { b.textContent = "복사됨"; b.classList.add("done"); setTimeout(() => { b.textContent = "링크복사"; b.classList.remove("done"); }, 1500); };
   navigator.clipboard.writeText(txt).then(ok).catch(() => { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch(_) {} t.remove(); });
 });
 // 카톡: 새 창(target) 대신 같은 화면에서 카톡 전용 주소로 넘겨야 바깥 브라우저가 열림
