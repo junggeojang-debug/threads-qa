@@ -26,6 +26,7 @@
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.7}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--head)}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--head);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+@media (max-width:760px),(max-height:700px){header{position:static}.sub{display:none}.chips{flex-wrap:nowrap;overflow-x:auto}}
 .hin,.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .hin{padding-block:18px 14px}
 .wrap{padding-block:0 48px}
