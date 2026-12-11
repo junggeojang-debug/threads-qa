@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>주차별 한 장 요약</title>
+<style>
+:root{--bg:#f4f6f3;--ink:#111813;--mark:#b8f25c;--muted:#5d665f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard','Malgun Gothic',sans-serif;font-size:17px}
+main{max-width:980px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:1.5rem;margin:6px 0 4px}.hint{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tabs button{font:inherit;font-weight:800;padding:12px 20px;border-radius:999px;border:0;background:#e8ece6;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--mark)}
+.wk{display:none}.wk.on{display:block}
+.wk img{width:100%;max-width:560px;display:block;margin:0 auto;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.dl{display:block;text-align:center;margin:12px auto 0;font-weight:800;color:var(--ink)}
+</style></head><body><main>
+<h1>주차별 한 장 요약</h1>
+<p class="hint">정규강의 핵심만 한 장에. 이미지를 길게 누르면 폰에 저장돼요.</p>
+<div class="tabs"><button type="button" data-w="1" aria-pressed="false">1주차</button><button type="button" data-w="2" aria-pressed="false">2주차</button></div>
+<section class="wk" id="w1"><img src="img/요약_1주차.png" alt="1주차 계정 키우기 한 장 요약"><a class="dl" href="img/요약_1주차.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></section>
+<section class="wk" id="w2"><img src="img/요약_2주차.png" alt="2주차 수익화 글 한 장 요약"><a class="dl" href="img/요약_2주차.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></section>
+</main><script>
+{const bs=document.querySelectorAll('.tabs button');const show=w=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));document.querySelectorAll('.wk').forEach(s=>s.classList.toggle('on',s.id==='w'+w))};bs.forEach(b=>b.onclick=()=>show(b.dataset.w));show(String(bs.length))}
+</script></body></html>
