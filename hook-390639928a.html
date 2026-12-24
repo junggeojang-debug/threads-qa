@@ -31,6 +31,8 @@ main{padding:10px 14px 60px}
 details{background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:12px}
 summary{font-weight:700;cursor:pointer}
 details li{margin:4px 0;font-size:16px}
+.sg{border:2px solid #333}.sg summary{font-size:21px}.sg small{color:#888;font-weight:400}.sg .card{border:1px solid #e2ddd2;margin:10px 0 0}
+.sg .cp{background:#333;color:#fff;border-color:#333;font-size:16px;padding:7px 16px}
 #msg{color:#888;text-align:center;padding:30px}
 </style>
 </head>
@@ -44,6 +46,8 @@ details li{margin:4px 0;font-size:16px}
 <main>
   <details id="shape" open style="border:3px solid #2b8a3e"><summary style="font-size:21px;color:#c92a2a">🚨 글은 이렇게 읽기 좋게! (내용 말고 모양만)</summary>
   <img src="img/post-shape2.png" alt="글 모양 예시: 한 줄이 길어지지 않게 끊기. 세 줄 정도로 이어지면 안 띄우고, 내용이 바뀔 때만 한 줄 띄우기. 문장은 베끼지 말고 모양만 참고" style="display:block;width:100%;max-width:560px;margin:10px auto 0;border-radius:10px"></details>
+  <details class="sg" id="g0"><summary>💜 스하리 샘플 <small></small></summary><div></div></details>
+  <details class="sg" id="g1"><summary>☀️ 일상글 샘플 <small></small></summary><div></div></details>
   <details id="rules"><summary>📌 꼭 지킬 것 · 추가하는 법</summary><ul id="rl"></ul></details>
   <div id="list"><div id="msg">불러오는 중…</div></div>
 </main>
@@ -65,24 +69,29 @@ function card(r,q,alt){const [d,t,k,f,v,link,who,memo]=r;
  <div class="m">${k?`<span class="k">${esc(k)}</span>`:""}${f?`<span class="k">${esc(f)}</span>`:""}${v?`<span class="v">👁 ${esc(v)}</span>`:""}
  ${/^https:\/\//.test(link)?`<a href="${esc(link)}" target="_blank">글 보기</a>`:""}<span>${esc(who)} · ${esc(d)}</span>
  <button class="cp" data-t="${esc(alt?t.replace(/○+/g,alt):t)}">복사</button></div></div>`}
+const GS=["스하리","일상글"],isS=r=>GS.some(g=>r[2].startsWith(g));
+function samples(){GS.forEach((g,i)=>{const rs=ALL.filter(r=>r[2].startsWith(g)),el=document.getElementById("g"+i);
+ el.querySelector("small").textContent=rs.length+"개 · 그대로 써도 OK, 눌러서 열기";el.querySelector("div").innerHTML=rs.map(r=>card(r,"")).join("")})}
+function copy(t){const old=()=>{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity=0;document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok?Promise.resolve():Promise.reject()};
+ return navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).catch(old):old()}
 function draw(){const q=document.getElementById("q").value.trim();const ws=q.toLowerCase().split(/\s+/).filter(Boolean);
- let rs=ALL.filter(r=>(!kind||r[2]==kind)&&ws.every(w=>r.join(" ").toLowerCase().includes(w)));
+ let rs=ALL.filter(r=>(kind?r[2]==kind:(q||!isS(r)))&&ws.every(w=>r.join(" ").toLowerCase().includes(w)));
  rs=byView?[...rs].sort((a,b)=>num(b[4])-num(a[4])):[...rs].reverse();
  let h=rs.map(r=>card(r,q)).join("");
  if(q&&ws.length==1){const tpl=ALL.filter(r=>/○/.test(r[1])&&!rs.includes(r)&&(!kind||r[2]==kind));
   if(tpl.length)h+=`<div class="sec">✏️ '${esc(q)}' 넣어서 바꿔 쓰기 (빈칸 ○○○ 틀)</div>`+tpl.map(r=>card(r,"",q)).join("")}
  document.getElementById("list").innerHTML=h||`<div id="msg">'${esc(q)}' 들어간 후킹이 아직 없어요.<br>터진 글 보이면 ＋추가하기로 넣어 주세요!</div>`;
- document.getElementById("cnt").textContent=`${rs.length} / ${ALL.length}개`}
-function chips(){const ks=[...new Set(ALL.map(r=>r[2]).filter(Boolean))];
+ document.getElementById("cnt").textContent=`${rs.length} / ${ALL.filter(r=>!isS(r)).length}개`}
+function chips(){const ks=[...new Set(ALL.filter(r=>!isS(r)).map(r=>r[2]).filter(Boolean))];
  const el=document.getElementById("chips");el.innerHTML=["전체",...ks].map(k=>`<span class="chip${(k=="전체"?"":k)==kind?" on":""}" data-k="${esc(k)}">${esc(k)}</span>`).join("")}
 document.getElementById("chips").onclick=e=>{const k=e.target.dataset.k;if(k===undefined)return;kind=k=="전체"?"":k;chips();draw()};
 document.getElementById("q").oninput=draw;
 document.getElementById("sort").onclick=e=>{byView=!byView;e.target.textContent="↕ 정렬: "+(byView?"조회수 높은순":"최근 추가순");draw()};
-document.getElementById("list").onclick=e=>{const b=e.target.closest(".cp");if(!b)return;
- navigator.clipboard.writeText(b.dataset.t).then(()=>{b.textContent="복사됨 ✓";setTimeout(()=>b.textContent="복사",1200)})};
+document.querySelector("main").onclick=e=>{const b=e.target.closest(".cp");if(!b)return;
+ copy(b.dataset.t).then(()=>{b.textContent="복사됨 ✓";setTimeout(()=>b.textContent="복사",1200)})};
 const p=new URLSearchParams(location.search).get("q");if(p)document.getElementById("q").value=p;
 const timer=setTimeout(()=>{if(!ALL.length)document.getElementById("msg").textContent="불러오기가 늦어요. 새로고침해 주세요."},10000);
-fetch(url("후킹사전")).then(r=>r.text()).then(s=>{clearTimeout(timer);ALL=csv(s).slice(1).filter(r=>r[1]&&r[1].trim()).map(r=>{while(r.length<8)r.push("");return r});chips();draw()})
+fetch(url("후킹사전")).then(r=>r.text()).then(s=>{clearTimeout(timer);ALL=csv(s).slice(1).filter(r=>r[1]&&r[1].trim()).map(r=>{while(r.length<8)r.push("");return r});chips();samples();draw()})
  .catch(()=>{document.getElementById("msg").textContent="불러오지 못했어요. 새로고침해 주세요."});
 fetch(url("규칙·사용법")).then(r=>r.text()).then(s=>{document.getElementById("rl").innerHTML=csv(s).map(r=>r[0]).filter(Boolean).map(x=>/^(꼭 지킬 것|추가하는 법)$/.test(x)?`<b>${esc(x)}</b>`:`<li>${esc(x)}</li>`).join("")});
 </script>
