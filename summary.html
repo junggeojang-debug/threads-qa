@@ -15,9 +15,11 @@ h1{font-size:1.5rem;margin:6px 0 4px}.hint{color:var(--muted);font-size:.92rem;m
 </style></head><body><main>
 <h1>주차별 한 장 요약</h1>
 <p class="hint">정규강의 핵심만 한 장에. 이미지를 길게 누르면 폰에 저장돼요.</p>
-<div class="tabs"><button type="button" data-w="1" aria-pressed="false">1주차</button><button type="button" data-w="2" aria-pressed="false">2주차</button></div>
+<div class="tabs"><button type="button" data-w="1" aria-pressed="false">1주차</button><button type="button" data-w="2" aria-pressed="false">2주차</button><button type="button" data-w="3" aria-pressed="false">3주차</button><button type="button" data-w="4" aria-pressed="false">4주차</button></div>
 <section class="wk" id="w1"><img src="img/요약_1주차.png" alt="1주차 계정 키우기 한 장 요약"><a class="dl" href="img/요약_1주차.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></section>
 <section class="wk" id="w2"><img src="img/요약_2주차.png" alt="2주차 수익화 글 한 장 요약"><a class="dl" href="img/요약_2주차.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></section>
+<section class="wk" id="w3"><img src="img/요약_3주차.png" alt="3주차 쿠파스 심화 한 장 요약"><a class="dl" href="img/요약_3주차.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></section>
+<section class="wk" id="w4"><img src="img/요약_4주차.png" alt="4주차 앱테크·뉴스픽 한 장 요약"><a class="dl" href="img/요약_4주차.png" target="_blank" rel="noopener">이미지 크게 보기 ↗</a></section>
 </main><script>
 {const bs=document.querySelectorAll('.tabs button');const show=w=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));document.querySelectorAll('.wk').forEach(s=>s.classList.toggle('on',s.id==='w'+w))};bs.forEach(b=>b.onclick=()=>show(b.dataset.w));show(String(bs.length))}
 </script></body></html>
