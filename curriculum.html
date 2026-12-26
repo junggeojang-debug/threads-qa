@@ -391,12 +391,12 @@ function render(){
     const top = sc.length ? sc[0].s : 0;
     rows = sc.filter(x => x.s >= top * 0.35).slice(0, 20).map(x => x.d);
   }
-  $("#count").textContent = raw ? (rows.length ? `"${raw}" 관련 높은 순 ${rows.length}개` : "") : `전체 ${rows.length}개`;
+  $("#count").textContent = raw ? (rows.length ? `"${raw}" 관련 높은 순 ${rows.length}개` : "") : `전체 ${rows.length}개 · 최신순`;
   const sentence = raw.length >= 12;  // 문장째 붙여넣었으면 1등을 추천 답변으로
   $("#list").innerHTML = rows.length ? rows.map((d, i) => `
     ${sentence && i === 0 ? `<p class="best">⭐ 추천 답변 — 이 답을 그대로 복사해서 보내면 돼요</p>` : ""}${sentence && i === 1 ? `<p class="best2">비슷한 질문 더 보기</p>` : ""}
     <article class="item${sentence && i === 0 ? " top1" : ""}">
-      <div class="top"><span class="tag">${esc(d.t)}</span>
+      <div class="top"><span class="tag">${esc(d.t)}${d.d ? ` · ${+d.d.slice(5, 7)}/${+d.d.slice(8)}` : ""}</span>
         <button class="copy" type="button" data-i="${DATA.indexOf(d)}">답변 복사</button></div>
       <p class="q"><b class="badge">Q</b><span>${hl(d.q, terms)}</span></p>
       <p class="a"><b class="badge">A</b><span>${hl(d.a, terms)}</span></p>
